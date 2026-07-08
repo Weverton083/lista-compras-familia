@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🛒 Lista de Compras Familiar</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Firebase SDK v12.15.0 -->
+    <script src="https://www.gstatic.com/firebasejs/12.15.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/12.15.0/firebase-auth-compat.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🛒 Lista de Compras</h1>
+            <div id="user-info">
+                <button id="login-btn" onclick="login()">🔐 Entrar com Google</button>
+                <span id="user-name"></span>
+                <button id="logout-btn" onclick="logout()" style="display:none;">Sair</button>
+            </div>
+        </header>
+
+        <section class="budget-section">
+            <h2>💰 Seu Orçamento</h2>
+            <div class="budget-input-group">
+                <label for="budget-input">Quanto você tem para gastar? (R$)</label>
+                <input type="number" id="budget-input" placeholder="Ex: 500.00" step="0.01" min="0">
+                <button onclick="setBudget()">Definir Orçamento</button>
+            </div>
+            <div class="budget-display" id="budget-display" style="display:none;">
+                <div class="budget-info">
+                    <span class="label">Orçamento:</span>
+                    <span class="value" id="budget-value">R$ 0,00</span>
+                </div>
+                <div class="budget-info">
+                    <span class="label">Gasto:</span>
+                    <span class="value spent" id="spent-value">R$ 0,00</span>
+                </div>
+                <div class="budget-info">
+                    <span class="label">Restante:</span>
+                    <span class="value remaining" id="remaining-value">R$ 0,00</span>
+                </div>
+            </div>
+            
+            <div class="progress-container" id="progress-container" style="display:none;">
+                <div class="progress-bar" id="progress-bar"></div>
+                <span class="progress-text" id="progress-text">0% usado</span>
+            </div>
+            
+            <div id="alert-box" class="alert" style="display:none;"></div>
+        </section>
+
+        <section class="add-item-section">
+            <h2>➕ Adicionar Item</h2>
+            <div class="item-form">
+                <input type="text" id="item-name" placeholder="Nome do item (ex: Arroz)" required>
+                <input type="number" id="item-price" placeholder="Valor (R$)" step="0.01" min="0" required>
+                <input type="number" id="item-quantity" placeholder="Qtd" value="1" min="1" style="width: 80px;">
+                <button onclick="addItem()">Adicionar</button>
+            </div>
+        </section>
+
+        <section class="list-section">
+            <h2>📝 Itens na Lista <span id="item-count">(0)</span></h2>
+            <div id="items-list" class="items-list">
+                <p class="empty-message">Nenhum item adicionado ainda. Comece a comprar! 🛍️</p>
+            </div>
+        </section>
+
+        <section class="summary-section">
+            <h2>📊 Resumo</h2>
+            <div class="summary-grid">
+                <div class="summary-card">
+                    <span class="summary-label">Total de Itens</span>
+                    <span class="summary-value" id="total-items">0</span>
+                </div>
+                <div class="summary-card">
+                    <span class="summary-label">Valor Total</span>
+                    <span class="summary-value" id="total-value">R$ 0,00</span>
+                </div>
+                <div class="summary-card">
+                    <span class="summary-label">Média por Item</span>
+                    <span class="summary-value" id="avg-value">R$ 0,00</span>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+.firebase/
+firebase-debug.log
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,467 @@
+/* ============================================
+   ESTILOS GLOBAIS - Aplica em toda a página
+   ============================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ============================================
+   CORES DO SITE - Definimos nomes para usar depois
+   ============================================ */
+
+:root {
+    --primary: #4CAF50;      /* Verde principal */
+    --danger: #f44336;       /* Vermelho alerta */
+    --warning: #FF9800;      /* Laranja atenção */
+    --info: #2196F3;         /* Azul botões */
+    --dark: #333;            /* Texto escuro */
+    --light: #f5f5f5;        /* Fundo cinza claro */
+    --white: #ffffff;        /* Branco */
+    --shadow: 0 4px 6px rgba(0,0,0,0.1);  /* Sombra suave */
+    --radius: 12px;          /* Cantos arredondados */
+}
+
+/* ============================================
+   CORPO DO SITE - Fundo gradiente roxo
+   ============================================ */
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* ============================================
+   CONTAINER PRINCIPAL - Caixa branca central
+   ============================================ */
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+/* ============================================
+   CABEÇALHO - Topo verde com título
+   ============================================ */
+
+header {
+    background: linear-gradient(135deg, var(--primary), #45a049);
+    color: var(--white);
+    padding: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+header h1 {
+    font-size: 1.8rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+}
+
+/* ============================================
+   ÁREA DO USUÁRIO - Login/Logout
+   ============================================ */
+
+#user-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#user-name {
+    font-weight: 600;
+}
+
+/* ============================================
+   BOTÕES - Estilo base para todos
+   ============================================ */
+
+button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+#login-btn {
+    background: var(--white);
+    color: var(--dark);
+}
+
+#logout-btn {
+    background: rgba(255,255,255,0.2);
+    color: var(--white);
+}
+
+/* ============================================
+   SEÇÕES - Cada bloco do site
+   ============================================ */
+
+section {
+    padding: 25px;
+    border-bottom: 1px solid #eee;
+}
+
+section h2 {
+    color: var(--dark);
+    margin-bottom: 20px;
+    font-size: 1.3rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* ============================================
+   ORÇAMENTO - Input e display
+   ============================================ */
+
+.budget-input-group {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: flex-end;
+}
+
+.budget-input-group label {
+    width: 100%;
+    font-weight: 600;
+    color: #555;
+    margin-bottom: 5px;
+}
+
+input {
+    padding: 12px 15px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+    flex: 1;
+    min-width: 150px;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+.budget-input-group button {
+    background: var(--primary);
+    color: var(--white);
+    white-space: nowrap;
+}
+
+/* ============================================
+   DISPLAY DO ORÇAMENTO - 3 caixinhas
+   ============================================ */
+
+.budget-display {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.budget-info {
+    background: var(--light);
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.budget-info .label {
+    display: block;
+    font-size: 0.85rem;
+    color: #666;
+    margin-bottom: 5px;
+}
+
+.budget-info .value {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--dark);
+}
+
+.budget-info .spent { 
+    color: var(--danger); 
+}
+
+.budget-info .remaining { 
+    color: var(--primary); 
+}
+
+.budget-info .remaining.warning { 
+    color: var(--warning); 
+}
+
+.budget-info .remaining.danger { 
+    color: var(--danger);
+    animation: pulse 1s infinite;
+}
+
+/* Animação de pulsação */
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+/* ============================================
+   BARRA DE PROGRESSO - Visual do dinheiro
+   ============================================ */
+
+.progress-container {
+    margin-top: 20px;
+    background: #e0e0e0;
+    border-radius: 20px;
+    height: 30px;
+    position: relative;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    border-radius: 20px;
+    transition: width 0.5s ease, background-color 0.5s ease;
+    background: linear-gradient(90deg, var(--primary), #66bb6a);
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 10px;
+    min-width: 50px;
+}
+
+.progress-bar.warning {
+    background: linear-gradient(90deg, var(--warning), #ffb74d);
+}
+
+.progress-bar.danger {
+    background: linear-gradient(90deg, var(--danger), #ef5350);
+    animation: pulse-bar 1s infinite;
+}
+
+@keyframes pulse-bar {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+.progress-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-weight: 700;
+    color: var(--dark);
+    text-shadow: 0 0 4px rgba(255,255,255,0.8);
+    z-index: 1;
+}
+
+/* ============================================
+   ALERTAS - Mensagens coloridas
+   ============================================ */
+
+.alert {
+    margin-top: 15px;
+    padding: 15px;
+    border-radius: 10px;
+    font-weight: 600;
+    text-align: center;
+    animation: slideIn 0.3s ease;
+}
+
+.alert.success { 
+    background: #d4edda; 
+    color: #155724; 
+    border: 1px solid #c3e6cb; 
+}
+
+.alert.warning { 
+    background: #fff3cd; 
+    color: #856404; 
+    border: 1px solid #ffeeba; 
+}
+
+.alert.danger { 
+    background: #f8d7da; 
+    color: #721c24; 
+    border: 1px solid #f5c6cb;
+    animation: shake 0.5s;
+}
+
+@keyframes slideIn {
+    from { transform: translateY(-10px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+/* ============================================
+   FORMULÁRIO DE ADICIONAR ITEM
+   ============================================ */
+
+.item-form {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.item-form input { 
+    flex: 1; 
+}
+
+.item-form button {
+    background: var(--info);
+    color: var(--white);
+    white-space: nowrap;
+}
+
+/* ============================================
+   LISTA DE ITENS - Cards bonitos
+   ============================================ */
+
+.items-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.empty-message {
+    text-align: center;
+    color: #999;
+    padding: 40px;
+    font-style: italic;
+}
+
+.item-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background: var(--light);
+    border-radius: 10px;
+    border-left: 4px solid var(--primary);
+    transition: all 0.3s;
+    animation: slideIn 0.3s ease;
+}
+
+.item-card:hover {
+    transform: translateX(5px);
+    box-shadow: var(--shadow);
+}
+
+.item-info h3 {
+    color: var(--dark);
+    font-size: 1.1rem;
+}
+
+.item-info .item-details {
+    font-size: 0.85rem;
+    color: #666;
+    margin-top: 3px;
+}
+
+.item-price {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.item-price .price {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--danger);
+}
+
+.item-price button {
+    background: var(--danger);
+    color: var(--white);
+    padding: 6px 12px;
+    font-size: 0.8rem;
+}
+
+.item-price button:hover { 
+    background: #d32f2f; 
+}
+
+/* ============================================
+   RESUMO - Cards roxos no final
+   ============================================ */
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+}
+
+.summary-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: var(--white);
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: var(--shadow);
+}
+
+.summary-label {
+    display: block;
+    font-size: 0.9rem;
+    opacity: 0.9;
+    margin-bottom: 8px;
+}
+
+.summary-value {
+    font-size: 1.6rem;
+    font-weight: 700;
+}
+
+/* ============================================
+   CELULAR - Ajustes para telas pequenas
+   ============================================ */
+
+@media (max-width: 600px) {
+    body { 
+        padding: 10px; 
+    }
+    
+    header h1 { 
+        font-size: 1.3rem; 
+    }
+    
+    section { 
+        padding: 15px; 
+    }
+    
+    .item-form { 
+        flex-direction: column; 
+    }
+    
+    .item-form input { 
+        width: 100%; 
+    }
+    
+    .item-card { 
+        flex-direction: column; 
+        gap: 10px; 
+        text-align: center; 
+    }
+}
