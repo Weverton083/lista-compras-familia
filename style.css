@@ -1,467 +1,505 @@
 /* ============================================
-   ESTILOS GLOBAIS - Aplica em toda a página
+   ESTILO PENSADO PARA CELULAR NO MERCADO
    ============================================ */
+:root {
+    --primary: #16a34a;       /* Verde supermercado */
+    --primary-dark: #15803d;
+    --bg: #f1f5f9;
+    --card-bg: #ffffff;
+    --text: #1e293b;
+    --text-muted: #64748b;
+    --warning: #f59e0b;
+    --danger: #dc2626;
+    --border: #e2e8f0;
+}
 
 * {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-tap-highlight-color: transparent;
 }
-
-/* ============================================
-   CORES DO SITE - Definimos nomes para usar depois
-   ============================================ */
-
-:root {
-    --primary: #4CAF50;      /* Verde principal */
-    --danger: #f44336;       /* Vermelho alerta */
-    --warning: #FF9800;      /* Laranja atenção */
-    --info: #2196F3;         /* Azul botões */
-    --dark: #333;            /* Texto escuro */
-    --light: #f5f5f5;        /* Fundo cinza claro */
-    --white: #ffffff;        /* Branco */
-    --shadow: 0 4px 6px rgba(0,0,0,0.1);  /* Sombra suave */
-    --radius: 12px;          /* Cantos arredondados */
-}
-
-/* ============================================
-   CORPO DO SITE - Fundo gradiente roxo
-   ============================================ */
 
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    min-height: 100vh;
-    padding: 20px;
+    background-color: var(--bg);
+    color: var(--text);
+    padding-bottom: 40px;
 }
 
 /* ============================================
-   CONTAINER PRINCIPAL - Caixa branca central
+   TOPO FIXO (STICKY HEADER)
    ============================================ */
-
-.container {
-    max-width: 800px;
-    margin: 0 auto;
-    background: var(--white);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-    overflow: hidden;
+.sticky-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--card-bg);
+    padding: 12px 14px 0 14px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
 }
 
-/* ============================================
-   CABEÇALHO - Topo verde com título
-   ============================================ */
-
-header {
-    background: linear-gradient(135deg, var(--primary), #45a049);
-    color: var(--white);
-    padding: 25px;
+.header-top {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    flex-wrap: wrap;
-    gap: 15px;
+    margin-bottom: 10px;
 }
 
-header h1 {
-    font-size: 1.8rem;
-    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+.header-top h1 {
+    font-size: 1.15rem;
+    font-weight: 800;
 }
 
-/* ============================================
-   ÁREA DO USUÁRIO - Login/Logout
-   ============================================ */
-
-#user-info {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-#user-name {
+.sync-badge {
+    font-size: 0.75rem;
+    padding: 4px 8px;
+    border-radius: 99px;
+    background: #f1f5f9;
+    color: var(--text-muted);
     font-weight: 600;
 }
 
-/* ============================================
-   BOTÕES - Estilo base para todos
-   ============================================ */
+.sync-badge.online { background: #dcfce7; color: #166534; }
+.sync-badge.offline { background: #fef3c7; color: #92400e; }
 
-button {
-    padding: 10px 20px;
-    border: none;
-    border-radius: 8px;
+/* Cartão resumo do orçamento no topo */
+.budget-bar-card {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
     cursor: pointer;
-    font-size: 0.95rem;
-    font-weight: 600;
-    transition: all 0.3s ease;
 }
 
-button:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-}
-
-#login-btn {
-    background: var(--white);
-    color: var(--dark);
-}
-
-#logout-btn {
-    background: rgba(255,255,255,0.2);
-    color: var(--white);
-}
-
-/* ============================================
-   SEÇÕES - Cada bloco do site
-   ============================================ */
-
-section {
-    padding: 25px;
-    border-bottom: 1px solid #eee;
-}
-
-section h2 {
-    color: var(--dark);
-    margin-bottom: 20px;
-    font-size: 1.3rem;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-/* ============================================
-   ORÇAMENTO - Input e display
-   ============================================ */
-
-.budget-input-group {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-    align-items: flex-end;
-}
-
-.budget-input-group label {
-    width: 100%;
-    font-weight: 600;
-    color: #555;
-    margin-bottom: 5px;
-}
-
-input {
-    padding: 12px 15px;
-    border: 2px solid #ddd;
-    border-radius: 8px;
-    font-size: 1rem;
-    transition: border-color 0.3s;
-    flex: 1;
-    min-width: 150px;
-}
-
-input:focus {
-    outline: none;
-    border-color: var(--primary);
-}
-
-.budget-input-group button {
-    background: var(--primary);
-    color: var(--white);
-    white-space: nowrap;
-}
-
-/* ============================================
-   DISPLAY DO ORÇAMENTO - 3 caixinhas
-   ============================================ */
-
-.budget-display {
+.budget-metrics {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 15px;
-    margin-top: 20px;
-}
-
-.budget-info {
-    background: var(--light);
-    padding: 15px;
-    border-radius: 10px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
     text-align: center;
 }
 
-.budget-info .label {
+.metric-label {
     display: block;
-    font-size: 0.85rem;
-    color: #666;
-    margin-bottom: 5px;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    margin-bottom: 2px;
 }
 
-.budget-info .value {
-    font-size: 1.4rem;
-    font-weight: 700;
-    color: var(--dark);
+.metric-value {
+    font-size: 0.98rem;
+    font-weight: 800;
 }
 
-.budget-info .spent { 
-    color: var(--danger); 
-}
+.metric-value.spent { color: #2563eb; }
+.metric-value.remaining { color: var(--primary); }
+.metric-value.warning { color: var(--warning); }
+.metric-value.danger { color: var(--danger); }
 
-.budget-info .remaining { 
-    color: var(--primary); 
-}
-
-.budget-info .remaining.warning { 
-    color: var(--warning); 
-}
-
-.budget-info .remaining.danger { 
-    color: var(--danger);
-    animation: pulse 1s infinite;
-}
-
-/* Animação de pulsação */
-@keyframes pulse {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.05); }
-}
-
-/* ============================================
-   BARRA DE PROGRESSO - Visual do dinheiro
-   ============================================ */
-
-.progress-container {
-    margin-top: 20px;
-    background: #e0e0e0;
-    border-radius: 20px;
-    height: 30px;
-    position: relative;
+/* Barra de progresso */
+.progress-track {
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 99px;
+    margin-top: 8px;
     overflow: hidden;
 }
 
-.progress-bar {
+.progress-fill {
     height: 100%;
-    border-radius: 20px;
-    transition: width 0.5s ease, background-color 0.5s ease;
-    background: linear-gradient(90deg, var(--primary), #66bb6a);
+    width: 0%;
+    background: var(--primary);
+    transition: width 0.3s ease, background 0.3s ease;
+}
+
+.progress-fill.warning { background: var(--warning); }
+.progress-fill.danger { background: var(--danger); }
+
+.budget-edit-box {
     display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    padding-right: 10px;
-    min-width: 50px;
+    gap: 8px;
+    margin-top: 10px;
 }
 
-.progress-bar.warning {
-    background: linear-gradient(90deg, var(--warning), #ffb74d);
+/* Abas */
+.tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin-top: 10px;
+    border-top: 1px solid var(--border);
 }
 
-.progress-bar.danger {
-    background: linear-gradient(90deg, var(--danger), #ef5350);
-    animation: pulse-bar 1s infinite;
-}
-
-@keyframes pulse-bar {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.7; }
-}
-
-.progress-text {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
+.tab-btn {
+    background: none;
+    border: none;
+    padding: 12px 8px;
+    font-size: 0.95rem;
     font-weight: 700;
-    color: var(--dark);
-    text-shadow: 0 0 4px rgba(255,255,255,0.8);
-    z-index: 1;
+    color: var(--text-muted);
+    border-bottom: 3px solid transparent;
+    cursor: pointer;
+}
+
+.tab-btn.active {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
 }
 
 /* ============================================
-   ALERTAS - Mensagens coloridas
+   CONTEÚDO PRINCIPAL E FORMULÁRIO
    ============================================ */
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 14px;
+}
 
-.alert {
-    margin-top: 15px;
-    padding: 15px;
+.card {
+    background: var(--card-bg);
+    border-radius: 14px;
+    padding: 14px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    margin-bottom: 14px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    border: 1.5px solid var(--border);
     border-radius: 10px;
-    font-weight: 600;
+    font-size: 1rem;
+    outline: none;
+}
+
+input:focus {
+    border-color: var(--primary);
+}
+
+.input-full {
+    margin-bottom: 8px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 68px auto;
+    gap: 8px;
+}
+
+.input-qty {
     text-align: center;
-    animation: slideIn 0.3s ease;
 }
 
-.alert.success { 
-    background: #d4edda; 
-    color: #155724; 
-    border: 1px solid #c3e6cb; 
+.hint-text {
+    display: block;
+    margin-top: 8px;
+    font-size: 0.78rem;
+    color: var(--text-muted);
 }
 
-.alert.warning { 
-    background: #fff3cd; 
-    color: #856404; 
-    border: 1px solid #ffeeba; 
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.95rem;
 }
 
-.alert.danger { 
-    background: #f8d7da; 
-    color: #721c24; 
-    border: 1px solid #f5c6cb;
-    animation: shake 0.5s;
+.btn-add, .btn-primary {
+    background: var(--primary);
+    color: white;
+    padding: 0 16px;
+    min-height: 44px;
 }
 
-@keyframes slideIn {
-    from { transform: translateY(-10px); opacity: 0; }
-    to { transform: translateY(0); opacity: 1; }
-}
-
-@keyframes shake {
-    0%, 100% { transform: translateX(0); }
-    25% { transform: translateX(-5px); }
-    75% { transform: translateX(5px); }
+.btn-add:active, .btn-primary:active {
+    background: var(--primary-dark);
 }
 
 /* ============================================
-   FORMULÁRIO DE ADICIONAR ITEM
+   ITENS DA LISTA (CARDS DE MERCADO)
    ============================================ */
-
-.item-form {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-}
-
-.item-form input { 
-    flex: 1; 
-}
-
-.item-form button {
-    background: var(--info);
-    color: var(--white);
-    white-space: nowrap;
-}
-
-/* ============================================
-   LISTA DE ITENS - Cards bonitos
-   ============================================ */
-
 .items-list {
     display: flex;
     flex-direction: column;
     gap: 10px;
+    margin-bottom: 16px;
+}
+
+.item-card {
+    background: var(--card-bg);
+    border-radius: 14px;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    border-left: 5px solid var(--primary);
+}
+
+/* Quando o item já foi colocado no carrinho */
+.item-card.checked {
+    opacity: 0.65;
+    background: #f8fafc;
+    border-left-color: #94a3b8;
+}
+
+.item-card.checked .item-title {
+    text-decoration: line-through;
+    color: var(--text-muted);
+}
+
+/* Item sem preço ainda (planejado em casa) */
+.item-card.no-price {
+    border-left-color: var(--warning);
+}
+
+.check-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 2px solid #cbd5e1;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+.item-card.checked .check-btn {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: white;
+}
+
+.item-main {
+    flex: 1;
+    min-width: 0;
+}
+
+.item-title {
+    font-size: 1.02rem;
+    font-weight: 700;
+    word-break: break-word;
+}
+
+.item-sub {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
+.item-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+}
+
+.price-badge {
+    background: #f0fdf4;
+    color: #166534;
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-weight: 800;
+    font-size: 0.95rem;
+    border: 1px dashed #86efac;
+}
+
+.price-badge.empty {
+    background: #fffbeb;
+    color: #b45309;
+    border-color: #fcd34d;
+    font-size: 0.82rem;
+}
+
+.qty-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.btn-mini {
+    width: 30px;
+    height: 30px;
+    background: #f1f5f9;
+    color: var(--text);
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+.btn-del {
+    background: #fee2e2;
+    color: var(--danger);
+}
+
+/* ============================================
+   FECHAMENTO E HISTÓRICO
+   ============================================ */
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+}
+
+.total-highlight {
+    font-size: 1.2rem;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+    color: var(--primary-dark);
+}
+
+.checkout-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.btn-finish {
+    background: var(--primary);
+    color: white;
+    padding: 15px;
+    font-size: 1rem;
+}
+
+.btn-clear {
+    background: #f1f5f9;
+    color: var(--danger);
+    padding: 12px;
+    font-size: 0.9rem;
+}
+
+/* Cards de Histórico */
+.history-card {
+    background: var(--card-bg);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 12px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+}
+
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.history-date {
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+
+.history-total {
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: var(--primary-dark);
+}
+
+.history-details {
+    margin-top: 10px;
+    background: #f8fafc;
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 0.88rem;
+}
+
+.history-details summary {
+    font-weight: 600;
+    cursor: pointer;
+    color: #2563eb;
+}
+
+.history-item-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.history-footer {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.btn-reuse {
+    flex: 1;
+    background: #eff6ff;
+    color: #1d4ed8;
+    padding: 10px;
+    font-size: 0.88rem;
 }
 
 .empty-message {
     text-align: center;
-    color: #999;
-    padding: 40px;
-    font-style: italic;
-}
-
-.item-card {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 15px 20px;
-    background: var(--light);
-    border-radius: 10px;
-    border-left: 4px solid var(--primary);
-    transition: all 0.3s;
-    animation: slideIn 0.3s ease;
-}
-
-.item-card:hover {
-    transform: translateX(5px);
-    box-shadow: var(--shadow);
-}
-
-.item-info h3 {
-    color: var(--dark);
-    font-size: 1.1rem;
-}
-
-.item-info .item-details {
-    font-size: 0.85rem;
-    color: #666;
-    margin-top: 3px;
-}
-
-.item-price {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-}
-
-.item-price .price {
-    font-size: 1.2rem;
-    font-weight: 700;
-    color: var(--danger);
-}
-
-.item-price button {
-    background: var(--danger);
-    color: var(--white);
-    padding: 6px 12px;
-    font-size: 0.8rem;
-}
-
-.item-price button:hover { 
-    background: #d32f2f; 
+    color: var(--text-muted);
+    padding: 32px 16px;
 }
 
 /* ============================================
-   RESUMO - Cards roxos no final
+   MODAL DE EDIÇÃO RÁPIDA E TOAST
    ============================================ */
-
-.summary-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 15px;
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
 }
 
-.summary-card {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    color: var(--white);
+.modal-box {
+    background: white;
+    width: 100%;
+    max-width: 360px;
+    border-radius: 16px;
     padding: 20px;
-    border-radius: 12px;
-    text-align: center;
-    box-shadow: var(--shadow);
 }
 
-.summary-label {
+.modal-box h3 { margin-bottom: 14px; }
+.modal-box label {
     display: block;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin: 10px 0 4px 0;
+}
+
+.modal-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.btn-cancel {
+    background: #e2e8f0;
+    color: var(--text);
+    padding: 12px;
+}
+
+.toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1e293b;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 99px;
     font-size: 0.9rem;
-    opacity: 0.9;
-    margin-bottom: 8px;
+    font-weight: 600;
+    z-index: 300;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    white-space: nowrap;
 }
 
-.summary-value {
-    font-size: 1.6rem;
-    font-weight: 700;
-}
-
-/* ============================================
-   CELULAR - Ajustes para telas pequenas
-   ============================================ */
-
-@media (max-width: 600px) {
-    body { 
-        padding: 10px; 
-    }
-    
-    header h1 { 
-        font-size: 1.3rem; 
-    }
-    
-    section { 
-        padding: 15px; 
-    }
-    
-    .item-form { 
-        flex-direction: column; 
-    }
-    
-    .item-form input { 
-        width: 100%; 
-    }
-    
-    .item-card { 
-        flex-direction: column; 
-        gap: 10px; 
-        text-align: center; 
-    }
-}
+.toast.show { opacity: 1; }
