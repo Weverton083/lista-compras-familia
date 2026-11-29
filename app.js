@@ -1,21 +1,18 @@
 // ============================================
 // 🔥 CONFIGURAÇÃO DO FIREBASE — LISTA COMPRAS FAMÍLIA
-// ID do projeto: lista-compras-familia-6db6a
-// Cole sua apiKey real desse projeto entre as aspas!
+// Projeto: lista-compras-familia-6db6a
+// Cole a apiKey real deste projeto entre as aspas!
 // ============================================
 const firebaseConfig = {
-    apiKey: "AIzaSyAvV1opvGTfqTUIj9aQfTmBvdCSHbIwe_Y",
-    authDomain: "lista-compras-familia-6db6a.firebaseapp.com",
-    projectId: "lista-compras-familia-6db6a",
-    storageBucket: "lista-compras-familia-6db6a.firebasestorage.app",
-    messagingSenderId: "397500365518",
-    appId: "1:397500365518:web:app",
-    measurementId: ""
+  apiKey: "AIzaSyAvV1opvGTfqTUIj9aQfTmBvdCSHbIwe_Y",
+  authDomain: "lista-compras-familia-6db6a.firebaseapp.com",
+  projectId: "lista-compras-familia-6db6a",
+  storageBucket: "lista-compras-familia-6db6a.firebasestorage.app",
+  messagingSenderId: "397500365518",
+  appId: "1:397500365518:web:699e0d3b6258c551f7ee9f",
+  measurementId: "G-7XL0WL3114"
 };
 
-// ============================================
-// VARIÁVEIS DE MEMÓRIA DO APLICATIVO
-// ============================================
 let db = null;
 let comprasDocRef = null;
 let useCloud = false;
@@ -27,33 +24,44 @@ let editingItemId = null;
 let checkOnSave = false;
 
 // ============================================
-// INICIALIZAÇÃO (NUVEM OU MODO LOCAL)
+// INICIALIZAÇÃO E DIAGNÓSTICO
 // ============================================
 function initSystem() {
-    const hasValidKey = firebaseConfig.apiKey &&
-        firebaseConfig.apiKey.trim() !== "" &&
-        firebaseConfig.apiKey !== "AIzaSyAvV1opvGTfqTUIj9aQfTmBvdCSHbIwe_Y";
+    const cleanKey = (firebaseConfig.apiKey || "").trim();
+    const hasValidKey = cleanKey !== "" && cleanKey !== "COLE_SUA_API_KEY_AQUI";
 
-    if (hasValidKey && typeof firebase !== "undefined") {
-        try {
-            if (!firebase.apps.length) {
-                firebase.initializeApp(firebaseConfig);
-            }
-            db = firebase.firestore();
-
-            // Mantém dados acessíveis mesmo se o sinal cair dentro do mercado
-            db.enablePersistence({ synchronizeTabs: true }).catch(() => {});
-
-            // Documento compartilhado da família na nuvem
-            comprasDocRef = db.collection("compras_familia").doc("lista_atual");
-            useCloud = true;
-            startCloudListeners();
-        } catch (err) {
-            console.error("Erro ao iniciar Firebase:", err);
-            fallbackToLocal("📴 Modo Local");
-        }
-    } else {
+    if (!hasValidKey) {
         fallbackToLocal("📴 Sem Chave (Local)");
+        return;
+    }
+
+    if (typeof firebase === "undefined") {
+        fallbackToLocal("⚠️ SDK Firebase não carregou");
+        showToast("Erro: SDK do Firebase não carregou no index.html.");
+        return;
+    }
+
+    try {
+        firebaseConfig.apiKey = cleanKey;
+        if (!firebase.apps.length) {
+            firebase.initializeApp(firebaseConfig);
+        }
+
+        db = firebase.firestore();
+
+        // Persistência offline para manter dados quando o sinal cair no mercado
+        db.enablePersistence({ synchronizeTabs: true }).catch(err => {
+            console.warn("Persistência offline não ativada:", err && err.code ? err.code : err);
+        });
+
+        comprasDocRef = db.collection("compras_familia").doc("lista_atual");
+        useCloud = true;
+        setSyncBadge("⏳ A ligar à nuvem...", "offline");
+        startCloudListeners();
+    } catch (err) {
+        console.error("Falha ao inicializar Firebase:", err);
+        fallbackToLocal("⚠️ Erro Config Firebase");
+        showToast(`Erro Firebase: ${err && err.code ? err.code : "verifique a config"}`);
     }
 }
 
@@ -74,7 +82,6 @@ function setSyncBadge(text, stateClass) {
 // SINCRONIZAÇÃO EM TEMPO REAL (FIRESTORE)
 // ============================================
 function startCloudListeners() {
-    // Orçamento da compra
     comprasDocRef.onSnapshot(doc => {
         setSyncBadge("☁️ Compras Online", "online");
         if (doc.exists && doc.data().budget !== undefined) {
@@ -82,33 +89,38 @@ function startCloudListeners() {
             const input = document.getElementById("budget-input");
             if (input) input.value = currentBudget > 0 ? formatNumberInput(currentBudget) : "";
             refreshUI();
+        } else {
+            refreshUI();
         }
     }, err => {
-        console.error("Erro de permissão ou rede:", err);
-        fallbackToLocal("⚠️ Verifique Regras Firebase");
-        showToast("Sem acesso à nuvem. Usando memória do aparelho.");
+        console.error("Erro no listener do Firestore:", err);
+        const code = err && err.code ? err.code : "sem-acesso";
+        fallbackToLocal(`⚠️ ${code}`);
+        showToast(`Firestore (${code}): confira regras e banco criado.`);
     });
 
-    // Itens da lista atual
     comprasDocRef.collection("itens")
         .orderBy("createdAt", "desc")
         .onSnapshot(snapshot => {
             currentItems = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
             refreshUI();
+        }, err => {
+            console.error("Erro ao ouvir itens:", err);
         });
 
-    // Histórico de compras finalizadas
     comprasDocRef.collection("historico")
         .orderBy("finishedAt", "desc")
         .limit(30)
         .onSnapshot(snapshot => {
             currentHistory = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
             renderHistory();
+        }, err => {
+            console.error("Erro ao ouvir histórico:", err);
         });
 }
 
 // ============================================
-// MODO LOCAL (QUANDO SEM CHAVE OU SEM NUVEM)
+// MODO LOCAL (MEMÓRIA DO APARELHO)
 // ============================================
 function loadFromLocalStorage() {
     currentBudget = parseFloat(localStorage.getItem("compras_budget") || "0") || 0;
@@ -160,8 +172,11 @@ function setBudget() {
 
     if (useCloud) {
         comprasDocRef.set({ budget: budget }, { merge: true })
-            .then(() => showToast("💰 Orçamento atualizado!"))
-            .catch(() => showToast("Erro ao salvar orçamento"));
+            .then(() => showToast("💰 Orçamento atualizado na nuvem!"))
+            .catch(err => {
+                console.error("Erro ao salvar orçamento:", err);
+                showToast(`Erro ao salvar (${err.code || "nuvem"})`);
+            });
     } else {
         saveToLocalStorage();
         showToast("💰 Orçamento salvo no celular!");
@@ -206,7 +221,11 @@ function addItem() {
 
     if (useCloud) {
         comprasDocRef.collection("itens").add(newItem)
-            .then(() => showToast(`✅ "${name}" adicionado!`));
+            .then(() => showToast(`✅ "${name}" adicionado!`))
+            .catch(err => {
+                console.error("Erro ao adicionar item:", err);
+                showToast(`Erro ao adicionar (${err.code || "nuvem"})`);
+            });
     } else {
         newItem.id = Date.now().toString() + Math.random().toString(36).slice(2, 5);
         currentItems.unshift(newItem);
@@ -666,7 +685,7 @@ function showToast(msg) {
     toast.textContent = msg;
     toast.classList.add("show");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+    toastTimer = setTimeout(() => toast.classList.remove("show"), 3200);
 }
 
 document.addEventListener("DOMContentLoaded", () => {
