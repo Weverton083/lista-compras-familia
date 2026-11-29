@@ -3,7 +3,7 @@
 // Coloque sua apiKey abaixo!
 // ============================================
 const firebaseConfig = {
-    apiKey: "COLE_SUA_API_KEY_AQUI",
+    apiKey: "AIzaSyAN8paneK7-vVWZLStblw83K-ay4nMUmrc",
     authDomain: "meu-financeiro-4e1c5.firebaseapp.com",
     projectId: "meu-financeiro-4e1c5",
     storageBucket: "meu-financeiro-4e1c5.firebasestorage.app",
