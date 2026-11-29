@@ -161,8 +161,9 @@ function setBudget() {
     const input = document.getElementById("budget-input");
     const budget = parseNumberBR(input ? input.value : 0);
 
-    if (isNaN(budget) || budget < 0) {
-        showToast("⚠️ Digite um valor válido!");
+    // Exige um orçamento maior que zero para ativar o controle de saldo
+    if (isNaN(budget) || budget <= 0) {
+        showToast("⚠️ Digite um orçamento maior que zero!");
         return;
     }
 
