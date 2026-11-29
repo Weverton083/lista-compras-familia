@@ -157,11 +157,14 @@ function toggleBudgetEdit() {
     }
 }
 
+// ============================================
+// ORÇAMENTO (exige valor maior que zero)
+// ============================================
 function setBudget() {
     const input = document.getElementById("budget-input");
     const budget = parseNumberBR(input ? input.value : 0);
 
-    // Exige um orçamento maior que zero para ativar o controle de saldo
+    // Impede salvar orçamento vazio, zerado ou negativo
     if (isNaN(budget) || budget <= 0) {
         showToast("⚠️ Digite um orçamento maior que zero!");
         return;
@@ -171,6 +174,7 @@ function setBudget() {
     const box = document.getElementById("budget-edit-box");
     if (box) box.style.display = "none";
 
+    // Salva na nuvem se estiver conectado; caso contrário, salva no aparelho
     if (useCloud) {
         comprasDocRef.set({ budget: budget }, { merge: true })
             .then(() => showToast("💰 Orçamento atualizado na nuvem!"))
