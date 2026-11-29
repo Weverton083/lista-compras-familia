@@ -3,7 +3,7 @@
 // Coloque sua apiKey abaixo!
 // ============================================
 const firebaseConfig = {
-    apiKey: "AIzaSyAN8paneK7-vVWZLStblw83K-ay4nMUmrc",
+    apiKey: "AIzaSyAvV1opvGTfqTUIj9aQfTmBvdCSHbIwe_Y",
     authDomain: "meu-financeiro-4e1c5.firebaseapp.com",
     projectId: "meu-financeiro-4e1c5",
     storageBucket: "meu-financeiro-4e1c5.firebasestorage.app",
@@ -30,7 +30,7 @@ let editingItemId = null;
 function initSystem() {
     const hasValidKey = firebaseConfig.apiKey && 
                         firebaseConfig.apiKey !== "" && 
-                        firebaseConfig.apiKey !== "AIzaSyAN8paneK7-vVWZLStblw83K-ay4nMUmrc";
+                        firebaseConfig.apiKey !== "AIzaSyAvV1opvGTfqTUIj9aQfTmBvdCSHbIwe_Y";
 
     if (hasValidKey && typeof firebase !== 'undefined') {
         try {
