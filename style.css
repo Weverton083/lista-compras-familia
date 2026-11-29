@@ -1,16 +1,18 @@
 /* ============================================
-   ESTILO PENSADO PARA CELULAR NO MERCADO
+   VISUAL REFORÇADO PARA USO NO SUPERMERCADO
    ============================================ */
 :root {
-    --primary: #16a34a;       /* Verde supermercado */
-    --primary-dark: #15803d;
-    --bg: #f1f5f9;
+    --primary: #15803d;
+    --primary-bright: #16a34a;
+    --accent: #0f766e;
+    --bg: #e2e8f0;
     --card-bg: #ffffff;
-    --text: #1e293b;
-    --text-muted: #64748b;
-    --warning: #f59e0b;
+    --surface-soft: #f1f5f9;
+    --text: #0f172a;
+    --text-muted: #475569;
+    --warning: #d97706;
     --danger: #dc2626;
-    --border: #e2e8f0;
+    --border: #cbd5e1;
 }
 
 * {
@@ -22,21 +24,22 @@
 }
 
 body {
-    background-color: var(--bg);
+    background: linear-gradient(180deg, #dbeafe 0%, var(--bg) 220px);
     color: var(--text);
-    padding-bottom: 40px;
+    padding-bottom: 48px;
 }
 
 /* ============================================
-   TOPO FIXO (STICKY HEADER)
+   CABEÇALHO FIXO COM MAIOR CONTRASTE
    ============================================ */
 .sticky-header {
     position: sticky;
     top: 0;
     z-index: 100;
-    background: var(--card-bg);
+    background: #0f172a;
+    color: #ffffff;
     padding: 12px 14px 0 14px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.22);
 }
 
 .header-top {
@@ -49,26 +52,36 @@ body {
 .header-top h1 {
     font-size: 1.15rem;
     font-weight: 800;
+    letter-spacing: -0.01em;
 }
 
 .sync-badge {
-    font-size: 0.75rem;
-    padding: 4px 8px;
-    border-radius: 99px;
-    background: #f1f5f9;
-    color: var(--text-muted);
-    font-weight: 600;
+    font-size: 0.74rem;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: #1e293b;
+    color: #e2e8f0;
+    font-weight: 700;
+    border: 1px solid rgba(255, 255, 255, 0.14);
 }
 
-.sync-badge.online { background: #dcfce7; color: #166534; }
-.sync-badge.offline { background: #fef3c7; color: #92400e; }
+.sync-badge.online {
+    background: #dcfce7;
+    color: #14532d;
+    border-color: #86efac;
+}
 
-/* Cartão resumo do orçamento no topo */
+.sync-badge.offline {
+    background: #fef3c7;
+    color: #78350f;
+    border-color: #fcd34d;
+}
+
 .budget-bar-card {
-    background: #f8fafc;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 10px 12px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 14px;
+    padding: 11px 12px;
     cursor: pointer;
 }
 
@@ -82,38 +95,38 @@ body {
 .metric-label {
     display: block;
     font-size: 0.72rem;
-    color: var(--text-muted);
-    margin-bottom: 2px;
+    color: #cbd5e1;
+    margin-bottom: 3px;
 }
 
 .metric-value {
-    font-size: 0.98rem;
+    font-size: 1rem;
     font-weight: 800;
+    color: #ffffff;
 }
 
-.metric-value.spent { color: #2563eb; }
-.metric-value.remaining { color: var(--primary); }
-.metric-value.warning { color: var(--warning); }
-.metric-value.danger { color: var(--danger); }
+.metric-value.spent { color: #7dd3fc; }
+.metric-value.remaining { color: #4ade80; }
+.metric-value.warning { color: #fbbf24; }
+.metric-value.danger { color: #f87171; }
 
-/* Barra de progresso */
 .progress-track {
-    height: 8px;
-    background: #e2e8f0;
-    border-radius: 99px;
-    margin-top: 8px;
+    height: 9px;
+    background: #334155;
+    border-radius: 999px;
+    margin-top: 9px;
     overflow: hidden;
 }
 
 .progress-fill {
     height: 100%;
     width: 0%;
-    background: var(--primary);
+    background: #22c55e;
     transition: width 0.3s ease, background 0.3s ease;
 }
 
-.progress-fill.warning { background: var(--warning); }
-.progress-fill.danger { background: var(--danger); }
+.progress-fill.warning { background: #f59e0b; }
+.progress-fill.danger { background: #ef4444; }
 
 .budget-edit-box {
     display: flex;
@@ -121,32 +134,34 @@ body {
     margin-top: 10px;
 }
 
-/* Abas */
 .tabs {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    margin-top: 10px;
-    border-top: 1px solid var(--border);
+    margin-top: 12px;
+    background: #1e293b;
+    border-radius: 12px 12px 0 0;
+    overflow: hidden;
 }
 
 .tab-btn {
-    background: none;
+    background: transparent;
     border: none;
     padding: 12px 8px;
-    font-size: 0.95rem;
+    font-size: 0.94rem;
     font-weight: 700;
-    color: var(--text-muted);
+    color: #94a3b8;
     border-bottom: 3px solid transparent;
     cursor: pointer;
 }
 
 .tab-btn.active {
-    color: var(--primary);
-    border-bottom-color: var(--primary);
+    color: #ffffff;
+    background: #0f172a;
+    border-bottom-color: #4ade80;
 }
 
 /* ============================================
-   CONTEÚDO PRINCIPAL E FORMULÁRIO
+   ÁREA PRINCIPAL E CARTÕES
    ============================================ */
 .container {
     max-width: 600px;
@@ -156,27 +171,31 @@ body {
 
 .card {
     background: var(--card-bg);
-    border-radius: 14px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
     padding: 14px;
-    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
     margin-bottom: 14px;
 }
 
 input {
     width: 100%;
-    padding: 12px;
+    padding: 12px 13px;
     border: 1.5px solid var(--border);
-    border-radius: 10px;
+    border-radius: 11px;
     font-size: 1rem;
+    color: var(--text);
+    background: #ffffff;
     outline: none;
 }
 
 input:focus {
-    border-color: var(--primary);
+    border-color: var(--primary-bright);
+    box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.16);
 }
 
 .input-full {
-    margin-bottom: 8px;
+    margin-bottom: 9px;
 }
 
 .form-row {
@@ -191,7 +210,7 @@ input:focus {
 
 .hint-text {
     display: block;
-    margin-top: 8px;
+    margin-top: 9px;
     font-size: 0.78rem;
     color: var(--text-muted);
 }
@@ -199,24 +218,26 @@ input:focus {
 button {
     cursor: pointer;
     border: none;
-    border-radius: 10px;
+    border-radius: 11px;
     font-weight: 700;
     font-size: 0.95rem;
 }
 
 .btn-add, .btn-primary {
-    background: var(--primary);
-    color: white;
+    background: var(--primary-bright);
+    color: #ffffff;
     padding: 0 16px;
-    min-height: 44px;
+    min-height: 45px;
+    box-shadow: 0 2px 6px rgba(21, 128, 61, 0.25);
 }
 
 .btn-add:active, .btn-primary:active {
-    background: var(--primary-dark);
+    background: var(--primary);
+    transform: scale(0.99);
 }
 
 /* ============================================
-   ITENS DA LISTA (CARDS DE MERCADO)
+   ITENS E HISTÓRICO
    ============================================ */
 .items-list {
     display: flex;
@@ -227,20 +248,20 @@ button {
 
 .item-card {
     background: var(--card-bg);
-    border-radius: 14px;
-    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 12px 13px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
-    border-left: 5px solid var(--primary);
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+    border-left: 6px solid var(--primary-bright);
 }
 
-/* Quando o item já foi colocado no carrinho */
 .item-card.checked {
-    opacity: 0.65;
-    background: #f8fafc;
+    opacity: 0.7;
+    background: var(--surface-soft);
     border-left-color: #94a3b8;
 }
 
@@ -249,17 +270,16 @@ button {
     color: var(--text-muted);
 }
 
-/* Item sem preço ainda (planejado em casa) */
 .item-card.no-price {
     border-left-color: var(--warning);
 }
 
 .check-btn {
-    width: 34px;
-    height: 34px;
+    width: 36px;
+    height: 36px;
     border-radius: 50%;
-    border: 2px solid #cbd5e1;
-    background: white;
+    border: 2px solid #94a3b8;
+    background: #ffffff;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -268,9 +288,9 @@ button {
 }
 
 .item-card.checked .check-btn {
-    background: var(--primary);
-    border-color: var(--primary);
-    color: white;
+    background: var(--primary-bright);
+    border-color: var(--primary-bright);
+    color: #ffffff;
 }
 
 .item-main {
@@ -281,6 +301,7 @@ button {
 .item-title {
     font-size: 1.02rem;
     font-weight: 700;
+    color: var(--text);
     word-break: break-word;
 }
 
@@ -298,18 +319,18 @@ button {
 }
 
 .price-badge {
-    background: #f0fdf4;
-    color: #166534;
+    background: #dcfce7;
+    color: #14532d;
     padding: 5px 10px;
     border-radius: 8px;
     font-weight: 800;
     font-size: 0.95rem;
-    border: 1px dashed #86efac;
+    border: 1px solid #86efac;
 }
 
 .price-badge.empty {
-    background: #fffbeb;
-    color: #b45309;
+    background: #fef3c7;
+    color: #92400e;
     border-color: #fcd34d;
     font-size: 0.82rem;
 }
@@ -321,10 +342,11 @@ button {
 }
 
 .btn-mini {
-    width: 30px;
-    height: 30px;
-    background: #f1f5f9;
+    width: 31px;
+    height: 31px;
+    background: var(--surface-soft);
     color: var(--text);
+    border: 1px solid var(--border);
     border-radius: 8px;
     font-size: 1rem;
 }
@@ -332,23 +354,21 @@ button {
 .btn-del {
     background: #fee2e2;
     color: var(--danger);
+    border-color: #fecaca;
 }
 
-/* ============================================
-   FECHAMENTO E HISTÓRICO
-   ============================================ */
 .summary-row {
     display: flex;
     justify-content: space-between;
     margin-bottom: 8px;
-    font-size: 0.95rem;
+    font-size: 0.96rem;
 }
 
 .total-highlight {
-    font-size: 1.2rem;
-    padding-top: 8px;
+    font-size: 1.22rem;
+    padding-top: 10px;
     border-top: 1px solid var(--border);
-    color: var(--primary-dark);
+    color: var(--primary);
 }
 
 .checkout-actions {
@@ -359,26 +379,27 @@ button {
 }
 
 .btn-finish {
-    background: var(--primary);
-    color: white;
+    background: var(--primary-bright);
+    color: #ffffff;
     padding: 15px;
     font-size: 1rem;
 }
 
 .btn-clear {
-    background: #f1f5f9;
+    background: #fef2f2;
     color: var(--danger);
+    border: 1px solid #fecaca;
     padding: 12px;
     font-size: 0.9rem;
 }
 
-/* Cards de Histórico */
 .history-card {
     background: var(--card-bg);
-    border-radius: 14px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
     padding: 14px;
     margin-bottom: 12px;
-    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
 }
 
 .history-header {
@@ -396,21 +417,21 @@ button {
 .history-total {
     font-weight: 800;
     font-size: 1.1rem;
-    color: var(--primary-dark);
+    color: var(--primary);
 }
 
 .history-details {
     margin-top: 10px;
-    background: #f8fafc;
-    border-radius: 8px;
+    background: var(--surface-soft);
+    border-radius: 10px;
     padding: 10px;
     font-size: 0.88rem;
 }
 
 .history-details summary {
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
-    color: #2563eb;
+    color: #1d4ed8;
 }
 
 .history-item-row {
@@ -428,8 +449,8 @@ button {
 
 .btn-reuse {
     flex: 1;
-    background: #eff6ff;
-    color: #1d4ed8;
+    background: #dbeafe;
+    color: #1e40af;
     padding: 10px;
     font-size: 0.88rem;
 }
@@ -437,16 +458,18 @@ button {
 .empty-message {
     text-align: center;
     color: var(--text-muted);
+    background: rgba(255, 255, 255, 0.72);
+    border-radius: 14px;
     padding: 32px 16px;
 }
 
 /* ============================================
-   MODAL DE EDIÇÃO RÁPIDA E TOAST
+   MODAL E TOAST
    ============================================ */
 .modal-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,0.5);
+    background: rgba(15, 23, 42, 0.62);
     z-index: 200;
     display: flex;
     align-items: center;
@@ -455,11 +478,12 @@ button {
 }
 
 .modal-box {
-    background: white;
+    background: #ffffff;
     width: 100%;
     max-width: 360px;
     border-radius: 16px;
     padding: 20px;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.25);
 }
 
 .modal-box h3 { margin-bottom: 14px; }
@@ -488,17 +512,17 @@ button {
     bottom: 20px;
     left: 50%;
     transform: translateX(-50%);
-    background: #1e293b;
-    color: white;
+    background: #0f172a;
+    color: #ffffff;
     padding: 12px 20px;
-    border-radius: 99px;
+    border-radius: 999px;
     font-size: 0.9rem;
     font-weight: 600;
     z-index: 300;
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.25s ease;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.3);
     white-space: nowrap;
 }
 
