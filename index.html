@@ -2,91 +2,139 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🛒 Lista de Compras Familiar</title>
+    <!-- Evita zoom acidental ao tocar rápido nos botões no celular -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>🛒 Mercado da Família</title>
     <link rel="stylesheet" href="style.css">
     
-    <!-- Firebase SDK v12.15.0 -->
-    <script src="https://www.gstatic.com/firebasejs/12.15.0/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/12.15.0/firebase-auth-compat.js"></script>
+    <!-- Firebase SDK v10.14.1 (Versão estável e compatível) -->
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>🛒 Lista de Compras</h1>
-            <div id="user-info">
-                <button id="login-btn" onclick="login()">🔐 Entrar com Google</button>
-                <span id="user-name"></span>
-                <button id="logout-btn" onclick="logout()" style="display:none;">Sair</button>
-            </div>
-        </header>
 
-        <section class="budget-section">
-            <h2>💰 Seu Orçamento</h2>
-            <div class="budget-input-group">
-                <label for="budget-input">Quanto você tem para gastar? (R$)</label>
-                <input type="number" id="budget-input" placeholder="Ex: 500.00" step="0.01" min="0">
-                <button onclick="setBudget()">Definir Orçamento</button>
+    <!-- TOPO FIXO: Sempre visível no celular para acompanhar o gasto -->
+    <header class="sticky-header">
+        <div class="header-top">
+            <h1>🛒 Mercado da Família</h1>
+            <span id="sync-status" class="sync-badge">⏳ Conectando...</span>
+        </div>
+
+        <!-- Painel compacto de Orçamento -->
+        <div class="budget-bar-card" onclick="toggleBudgetEdit()">
+            <div class="budget-metrics">
+                <div class="metric">
+                    <span class="metric-label">No Carrinho</span>
+                    <strong class="metric-value spent" id="spent-value">R$ 0,00</strong>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Orçamento ✏️</span>
+                    <strong class="metric-value" id="budget-value">Definir</strong>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Saldo Livre</span>
+                    <strong class="metric-value remaining" id="remaining-value">--</strong>
+                </div>
             </div>
-            <div class="budget-display" id="budget-display" style="display:none;">
-                <div class="budget-info">
-                    <span class="label">Orçamento:</span>
-                    <span class="value" id="budget-value">R$ 0,00</span>
-                </div>
-                <div class="budget-info">
-                    <span class="label">Gasto:</span>
-                    <span class="value spent" id="spent-value">R$ 0,00</span>
-                </div>
-                <div class="budget-info">
-                    <span class="label">Restante:</span>
-                    <span class="value remaining" id="remaining-value">R$ 0,00</span>
-                </div>
+
+            <div class="progress-track" id="progress-container" style="display:none;">
+                <div class="progress-fill" id="progress-bar"></div>
             </div>
+        </div>
+
+        <!-- Caixa expansível para alterar o orçamento (fica escondida para economizar tela) -->
+        <div id="budget-edit-box" class="budget-edit-box" style="display:none;">
+            <input type="text" inputmode="decimal" id="budget-input" placeholder="Limite de gasto (ex: 600,00)">
+            <button class="btn-primary" onclick="setBudget()">Salvar</button>
+        </div>
+
+        <!-- Abas de Navegação: Lista Atual vs Histórico -->
+        <nav class="tabs">
+            <button id="tab-btn-list" class="tab-btn active" onclick="switchTab('list')">
+                📝 Lista Atual <span id="item-count">(0)</span>
+            </button>
+            <button id="tab-btn-history" class="tab-btn" onclick="switchTab('history')">
+                📜 Histórico
+            </button>
+        </nav>
+    </header>
+
+    <main class="container">
+        
+        <!-- ========================================== -->
+        <!-- ABA 1: LISTA DE COMPRAS ATUAL              -->
+        <!-- ========================================== -->
+        <section id="view-list">
             
-            <div class="progress-container" id="progress-container" style="display:none;">
-                <div class="progress-bar" id="progress-bar"></div>
-                <span class="progress-text" id="progress-text">0% usado</span>
+            <!-- Formulário rápido para adicionar com uma mão -->
+            <div class="card add-card">
+                <input type="text" id="item-name" class="input-full" placeholder="O que precisa comprar? (ex: Arroz 5kg)" autocomplete="off">
+                <div class="form-row">
+                    <input type="text" inputmode="decimal" id="item-price" placeholder="Preço R$ (opcional)">
+                    <input type="text" inputmode="decimal" id="item-quantity" value="1" placeholder="Qtd" class="input-qty">
+                    <button class="btn-add" onclick="addItem()">+ Adicionar</button>
+                </div>
+                <small class="hint-text">💡 Dica: Pode deixar sem preço em casa e tocar no valor quando pegar na prateleira!</small>
             </div>
-            
-            <div id="alert-box" class="alert" style="display:none;"></div>
-        </section>
 
-        <section class="add-item-section">
-            <h2>➕ Adicionar Item</h2>
-            <div class="item-form">
-                <input type="text" id="item-name" placeholder="Nome do item (ex: Arroz)" required>
-                <input type="number" id="item-price" placeholder="Valor (R$)" step="0.01" min="0" required>
-                <input type="number" id="item-quantity" placeholder="Qtd" value="1" min="1" style="width: 80px;">
-                <button onclick="addItem()">Adicionar</button>
-            </div>
-        </section>
-
-        <section class="list-section">
-            <h2>📝 Itens na Lista <span id="item-count">(0)</span></h2>
+            <!-- Lista de Itens -->
             <div id="items-list" class="items-list">
-                <p class="empty-message">Nenhum item adicionado ainda. Comece a comprar! 🛍️</p>
+                <p class="empty-message">Sua lista está vazia. Adicione itens acima! 🛍️</p>
+            </div>
+
+            <!-- Resumo e Fechamento de Compra -->
+            <div class="card summary-card" id="checkout-section" style="display:none;">
+                <div class="summary-row">
+                    <span>Volume no carrinho:</span>
+                    <strong id="total-items">0 un.</strong>
+                </div>
+                <div class="summary-row total-highlight">
+                    <span>Total da Compra:</span>
+                    <strong id="total-value">R$ 0,00</strong>
+                </div>
+
+                <div class="checkout-actions">
+                    <button class="btn-finish" onclick="finishShopping()">
+                        ✅ Finalizar Compra (Salvar Histórico)
+                    </button>
+                    <button class="btn-clear" onclick="clearCurrentList()">
+                        🗑️ Esvaziar Lista sem Salvar
+                    </button>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ========================================== -->
+        <!-- ABA 2: HISTÓRICO DE COMPRAS                -->
+        <!-- ========================================== -->
+        <section id="view-history" style="display:none;">
+            <div id="history-list" class="history-list">
+                <p class="empty-message">Nenhuma compra finalizada ainda. 📜</p>
             </div>
         </section>
 
-        <section class="summary-section">
-            <h2>📊 Resumo</h2>
-            <div class="summary-grid">
-                <div class="summary-card">
-                    <span class="summary-label">Total de Itens</span>
-                    <span class="summary-value" id="total-items">0</span>
-                </div>
-                <div class="summary-card">
-                    <span class="summary-label">Valor Total</span>
-                    <span class="summary-value" id="total-value">R$ 0,00</span>
-                </div>
-                <div class="summary-card">
-                    <span class="summary-label">Média por Item</span>
-                    <span class="summary-value" id="avg-value">R$ 0,00</span>
-                </div>
+    </main>
+
+    <!-- Modal simples para editar preço/quantidade rápido na prateleira -->
+    <div id="price-modal" class="modal-overlay" style="display:none;">
+        <div class="modal-box">
+            <h3 id="modal-item-title">Editar Item</h3>
+            <label>Preço Unitário (R$)</label>
+            <input type="text" inputmode="decimal" id="modal-price-input" placeholder="Ex: 14,90">
+            
+            <label>Quantidade</label>
+            <input type="text" inputmode="decimal" id="modal-qty-input" placeholder="Ex: 2">
+
+            <div class="modal-buttons">
+                <button class="btn-cancel" onclick="closePriceModal()">Cancelar</button>
+                <button class="btn-primary" onclick="saveModalPrice()">Salvar</button>
             </div>
-        </section>
+        </div>
     </div>
+
+    <!-- Aviso flutuante (não empurra a tela) -->
+    <div id="toast" class="toast"></div>
 
     <script src="app.js"></script>
 </body>
